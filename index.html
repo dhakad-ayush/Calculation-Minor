@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152b">
+  <title>श्री सांवलिया सेठ | ब्याज गणना</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true">श्री</div>
+      <div class="brand-copy">
+        <div class="eyebrow">श्रद्धा • विश्वास • सेवा</div>
+        <h1>॥ हमारे सेठ श्री सांवलिया सेठ ॥</h1>
+        <p>सरल और स्पष्ट ब्याज गणना</p>
+      </div>
+    </header>
+
+    <section id="inputPage" class="page-card">
+      <div class="section-heading">
+        <span class="step-chip">चरण 01</span>
+        <h2>गणना के लिए विवरण भरें</h2>
+        <p>कृपया नीचे दी गई सभी आवश्यक जानकारी दर्ज करें।</p>
+      </div>
+
+      <form id="calculationForm" novalidate>
+        <div class="mb-4">
+          <label class="form-label" for="customerName">नाम <span class="optional-tag">वैकल्पिक</span></label>
+          <input class="form-control" id="customerName" name="customerName" type="text" maxlength="100" placeholder="अपना नाम दर्ज करें" autocomplete="name">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="amount">राशि <span class="required-star">*</span></label>
+          <div class="input-wrap"><span class="input-prefix">₹</span>
+            <input class="form-control with-prefix" id="amount" name="amount" type="number" min="0" max="2147483647" step="1" inputmode="numeric" placeholder="राशि दर्ज करें" required>
+          </div>
+          <div class="field-hint">राशि पूर्णांक में दर्ज करें।</div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="startd">प्रारंभ तिथि <span class="required-star">*</span></label>
+            <input class="form-control" id="startd" name="startd" type="date" required>
+            <div class="field-hint">शुरुआत की तारीख चुनें।</div>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label" for="endd">समाप्ति तिथि <span class="required-star">*</span></label>
+            <input class="form-control" id="endd" name="endd" type="date" required>
+            <div class="field-hint">आज की तारीख पहले से चुनी हुई है।</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="interest">ब्याज की दर (%) <span class="required-star">*</span></label>
+          <div class="input-wrap">
+            <input class="form-control with-suffix" id="interest" name="interest" type="number" step="0.01" inputmode="decimal" placeholder="ब्याज दर दर्ज करें" required>
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="type">ब्याज का प्रकार <span class="required-star">*</span></label>
+          <select class="form-select" id="type" name="type" required>
+            <option value="compound" selected>चक्रवृद्धि ब्याज</option>
+            <option value="simple">साधारण ब्याज</option>
+          </select>
+        </div>
+
+        <div id="formError" class="alert alert-danger d-none" role="alert"></div>
+        <button class="btn btn-gold w-100" type="submit">
+          <span>गणना करें</span><span class="button-arrow">→</span>
+        </button>
+        <p class="secure-note"><span class="lock-dot"></span> आपकी जानकारी इसी ब्राउज़र में संसाधित होती है।</p>
+      </form>
+    </section>
+
+    <section id="resultPage" class="page-card result-page d-none" aria-live="polite">
+      <div class="result-topline">
+        <span class="step-chip">चरण 02</span>
+        <span class="success-label"><span class="success-dot"></span> गणना पूर्ण</span>
+      </div>
+      <div class="result-heading">
+        <div class="result-emblem">श्री</div>
+        <h2>ब्याज गणना विवरण</h2>
+        <p>॥ हमारे सेठ श्री सांवलिया सेठ ॥</p>
+      </div>
+
+      <div id="customerNameResult" class="customer-box d-none">
+        <span>ग्राहक का नाम</span><strong id="nameOutput"></strong>
+      </div>
+
+      <div class="result-section">
+        <h3><span class="section-icon">01</span> राशि एवं दिनांक</h3>
+        <div class="detail-grid">
+          <div class="detail-tile"><span>मूल राशि</span><strong id="amountOutput"></strong></div>
+          <div class="detail-tile"><span>ब्याज दर</span><strong id="rateOutput"></strong></div>
+          <div class="detail-tile"><span>प्रारंभ तिथि</span><strong id="startOutput"></strong></div>
+          <div class="detail-tile"><span>समाप्ति तिथि</span><strong id="endOutput"></strong></div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3><span class="section-icon">02</span> कुल समय</h3>
+        <div class="duration-grid">
+          <div><strong id="yearsOutput">0</strong><span>वर्ष</span></div>
+          <div><strong id="monthsOutput">0</strong><span>महीने</span></div>
+          <div><strong id="daysOutput">0</strong><span>दिन</span></div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3><span class="section-icon">03</span> ब्याज विवरण</h3>
+        <div class="summary-list">
+          <div><span>ब्याज का प्रकार</span><strong id="typeOutput"></strong></div>
+          <div><span>मूल राशि</span><strong id="principalOutput"></strong></div>
+          <div><span>कुल ब्याज</span><strong id="interestOutput"></strong></div>
+        </div>
+      </div>
+
+      <div class="total-panel">
+        <span>कुल देय राशि</span>
+        <strong id="totalOutput"></strong>
+        <small id="totalWords">॥ श्री सांवलिया सेठ की कृपा बनी रहे ॥</small>
+      </div>
+
+      <div class="result-actions">
+        <button id="downloadPdf" class="btn btn-gold w-100" type="button"><span class="download-icon">↓</span> कोटेशन PDF डाउनलोड करें</button>
+        <button id="backButton" class="btn btn-outline-light w-100" type="button">← वापस जाएँ</button>
+      </div>
+      <p class="footer-blessing">॥ श्री सांवलिया सेठ की जय ॥</p>
+    </section>
+
+    <footer class="site-footer">© <span id="footerYear"></span> • श्री सांवलिया सेठ ब्याज गणना</footer>
+  </main>
+
+  <!-- PDF library: Hindi text is rendered from the quotation's HTML layout. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
